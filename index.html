@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of an IT Student & Aspiring Software Developer — showcasing projects, skills, and passion for technology.">
+    <title>Chauhan Smit | IT Student & Freelancer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== PARTICLE CANVAS BACKGROUND ===== -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>CS<span class="logo-bracket"> /&gt;</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Available for opportunities
+            </div>
+            <h1 class="hero-name">
+                Hi, I'm <span class="gradient-text">Chauhan Smit</span>
+            </h1>
+            <div class="hero-typing-wrapper">
+                <span class="typing-prefix">I'm a&nbsp;</span>
+                <span class="typing-text" id="typing-text"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+            <p class="hero-tagline">
+                Passionate about building elegant digital solutions and exploring
+                the frontiers of technology. Currently pursuing IT and turning ideas into code.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> View Projects
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-paper-plane"></i> Contact Me
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="15">0</span>+
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="8">0</span>+
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>+
+                    <span class="stat-label">Years Learning</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="code-title">portfolio.js</span>
+                </div>
+                <pre class="code-body"><code><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
+  <span class="code-property">name</span>: <span class="code-string">"Chauhan Smit"</span>,
+  <span class="code-property">role</span>: <span class="code-string">"IT Student & Freelancer"</span>,
+  <span class="code-property">skills</span>: [<span class="code-string">"JS"</span>, <span class="code-string">"Python"</span>, <span class="code-string">"Java"</span>],
+  <span class="code-property">passion</span>: <span class="code-string">"Building the future"</span>,
+  <span class="code-method">code</span>: () => {
+    <span class="code-keyword">return</span> <span class="code-string">"✨ Magic happens"</span>;
+  }
+};</code></pre>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section about" style="padding-bottom: 20px;">
+        <div class="container">
+            <div class="section-header fade-in">
+
+                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content fade-in">
+                    <h3 class="about-heading">IT Student & Freelancer</h3>
+                    <p class="about-text">
+                        Hello! I'm an IT Diploma student who loves building things for the web. What started as a simple
+                        curiosity about how websites work has quickly turned into a strong passion for programming. I
+                        enjoy creating clean, responsive, and user-friendly digital experiences.
+                    </p>
+                    <p class="about-text">
+                        Alongside my studies, I work as a freelance web developer, helping clients bring their ideas to
+                        life. From writing solid code to managing databases and networks, I enjoy solving problems and
+                        turning technical challenges into simple solutions. I'm always eager to learn new technologies
+                        and take on the next big challenge!
+                    </p>
+                    <div class="about-info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Education</strong>
+                                <span>Diploma in Information Technology</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Location</strong>
+                                <span>Bardoli</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <span>smit81447@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-language"></i>
+                            <div>
+                                <strong>Languages</strong>
+                                <span>English, Hindi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills" class="section skills" style="padding-top: 20px; padding-bottom: 20px;">
+        <div class="container">
+            <div class="section-header fade-in">
+
+                <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+                <p class="section-subtitle">Technologies and tools I work with</p>
+            </div>
+
+            <!-- Skill Cards -->
+            <div class="skills-grid fade-in">
+                <div class="skill-card" data-skill="90">
+                    <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                    <h4 class="skill-name">HTML5</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90"></div>
+                    </div>
+                    <span class="skill-percent">90%</span>
+                </div>
+                <div class="skill-card" data-skill="85">
+                    <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                    <h4 class="skill-name">CSS3</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85"></div>
+                    </div>
+                    <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-card" data-skill="80">
+                    <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+                    <h4 class="skill-name">JavaScript</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80"></div>
+                    </div>
+                    <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-card" data-skill="75">
+                    <div class="skill-icon"><i class="fab fa-python"></i></div>
+                    <h4 class="skill-name">Python</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="75"></div>
+                    </div>
+                    <span class="skill-percent">75%</span>
+                </div>
+                <div class="skill-card" data-skill="70">
+                    <div class="skill-icon"><i class="fab fa-java"></i></div>
+                    <h4 class="skill-name">Java</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="70"></div>
+                    </div>
+                    <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-card" data-skill="75">
+                    <div class="skill-icon"><i class="fab fa-react"></i></div>
+                    <h4 class="skill-name">React</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="75"></div>
+                    </div>
+                    <span class="skill-percent">75%</span>
+                </div>
+                <div class="skill-card" data-skill="65">
+                    <div class="skill-icon"><i class="fab fa-node-js"></i></div>
+                    <h4 class="skill-name">Node.js</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="65"></div>
+                    </div>
+                    <span class="skill-percent">65%</span>
+                </div>
+                <div class="skill-card" data-skill="70">
+                    <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                    <h4 class="skill-name">Git</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="70"></div>
+                    </div>
+                    <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-card" data-skill="60">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h4 class="skill-name">SQL</h4>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="60"></div>
+                    </div>
+                    <span class="skill-percent">60%</span>
+                </div>
+            </div>
+
+            <!-- Tool Badges -->
+            <div class="tools-section fade-in">
+                <h3 class="tools-title">Tools & Platforms</h3>
+                <div class="tools-grid">
+                    <div class="tool-badge"><i class="fab fa-github"></i> GitHub</div>
+                    <div class="tool-badge"><i class="fab fa-figma"></i> Figma</div>
+                    <div class="tool-badge"><i class="fab fa-docker"></i> Docker</div>
+                    <div class="tool-badge"><i class="fas fa-terminal"></i> VS Code</div>
+                    <div class="tool-badge"><i class="fab fa-linux"></i> Linux</div>
+                    <div class="tool-badge"><i class="fas fa-cloud"></i> AWS</div>
+                    <div class="tool-badge"><i class="fab fa-npm"></i> npm</div>
+                    <div class="tool-badge"><i class="fas fa-fire"></i> Firebase</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="section projects" style="padding-top: 20px; padding-bottom: 20px;">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+                <p class="section-subtitle">Some of my recent work that I'm proud of</p>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="Screenshot%202026-05-05%20203445.png" alt="Sangam Furniture" class="project-img">
+                        <div class="project-overlay">
+                            <a href="https://sangam-furniture.vercel.app/" class="project-link" target="_blank" aria-label="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Sangam Furniture</h3>
+                        <p class="project-desc">
+                            A modern, responsive e-commerce platform for a furniture store featuring product showcases and an elegant user interface.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card fade-in">
+                    <div class="project-image">
+                        <img src="Screenshot%202026-05-05%20203553.png" alt="Probuild" class="project-img">
+                        <div class="project-overlay">
+                            <a href="https://probuild-beta.vercel.app/" class="project-link" target="_blank" aria-label="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link" aria-label="Source Code"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Probuild</h3>
+                        <p class="project-desc">
+                            A professional construction and real estate business website showcasing services, completed portfolios, and company information.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">Vercel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section contact" style="padding-top: 20px; padding-bottom: 40px;">
+        <div class="container">
+            <div class="section-header fade-in">
+
+                <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+                <p class="section-subtitle">Have a question or want to work together? Let's connect!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Let's talk about everything!</h3>
+                    <p>
+                        I'm always open to discussing new projects, creative ideas,
+                        or opportunities to be part of your vision.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <strong>Email</strong>
+                                <span>smit81447@gmail.com</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <strong>Location</strong>
+                                <span>Bardoli</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div>
+                                <strong>Phone</strong>
+                                <span>8200878170</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/smit2951k/smit2951k" class="social-link" target="_blank"
+                            aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/smit_29.51" class="social-link" target="_blank"
+                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form fade-in" id="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="form-name" class="form-input" placeholder=" " required>
+                        <label for="form-name" class="form-label">Your Name</label>
+                        <span class="form-error" id="name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="form-email" class="form-input" placeholder=" " required>
+                        <label for="form-email" class="form-label">Your Email</label>
+                        <span class="form-error" id="email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="form-message" class="form-input form-textarea" placeholder=" " rows="5"
+                            required></textarea>
+                        <label for="form-message" class="form-label">Your Message</label>
+                        <span class="form-error" id="message-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+                        <span class="btn-text">Send Message</span>
+                        <span class="btn-loading"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="form-success" id="form-success">
+                        <i class="fas fa-check-circle"></i> Message sent successfully!
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="nav-logo">
+                        <span class="logo-bracket">&lt;</span>CS<span class="logo-bracket"> /&gt;</span>
+                    </a>
+                    <p>Building the future, one line of code at a time.</p>
+                </div>
+                <div class="footer-links-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-section">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/smit2951k/smit2951k" target="_blank"><i
+                                    class="fab fa-github"></i> GitHub</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="https://www.instagram.com/smit_29.51" target="_blank"><i
+                                    class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chauhan Smit. All rights reserved.</p>
+                <p>Designed & Built with <span class="heart">&hearts;</span> and lots of <i class="fas fa-coffee"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
