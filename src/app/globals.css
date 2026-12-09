@@ -1,0 +1,382 @@
+@import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/caveat/latin-400.css";
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM DARK EDITORIAL COLOR SYSTEM
+   Background: #111111 (Deep near-black)
+   Typography: #F2F0E9 (Warm off-white)
+   Secondary Text: #A0A09A (Muted grey)
+   Surfaces / Cards: #252525 (Subtle dark surface)
+   Border / Dividers: rgba(255, 255, 255, 0.12)
+   Accent: #D6FF43 (Restrained lime accent)
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #111111;
+  --bg-card: #252525;
+  --bg-card-subtle: #1c1c1c;
+  --bg-hover: #2e2e2e;
+  
+  --text: #F2F0E9;
+  --text-muted: #A0A09A;
+  --accent: #D6FF43;
+  --accent-text: #111111;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(214, 255, 67, 0.35);
+
+  /* Typography */
+  --font-display: "Anton", sans-serif;
+  --font-heading: "Archivo Variable", "Archivo", sans-serif;
+  --font-body: "Archivo Variable", "Archivo", sans-serif;
+  --font-meta: "Space Mono", monospace;
+  --font-handwritten: "Caveat", cursive;
+
+  /* Fluid typography scale */
+  --fs-hero: clamp(4rem, 21vw, 20rem);
+  --fs-chapter: clamp(2.5rem, 15vw, 15rem);
+  --fs-h1: clamp(2.5rem, 8vw, 8rem);
+  --fs-h2: clamp(1.8rem, 4vw, 4rem);
+  --fs-h3: clamp(1.2rem, 2.5vw, 2.5rem);
+  --fs-body: clamp(.875rem, 1vw, 1.125rem);
+  --fs-meta: clamp(.625rem, .75vw, .75rem);
+  --fs-marquee: clamp(.875rem, 1.2vw, 1.5rem);
+
+  /* Spacing */
+  --space-xs: .25rem;
+  --space-sm: .5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 8rem;
+
+  /* Z-indices */
+  --z-bg: 1;
+  --z-content: 10;
+  --z-marquee: 20;
+  --z-nav: 100;
+  --z-grain: 150;
+  --z-cursor: 200;
+
+  --border-hairline: 1px solid var(--border);
+  --radius-sticker: 4px;
+  --shadow-sticker: 3px 3px 0 rgba(0, 0, 0, 0.8);
+
+  --ease-enter: cubic-bezier(.16, 1, .3, 1);
+  --ease-exit: cubic-bezier(.32, 0, .67, 0);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE & RESET
+═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  cursor: default;
+}
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (pointer: fine) {
+  a, button, [data-cursor] {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 0.5rem 1rem;
+  z-index: 999;
+  font-family: var(--font-meta);
+  font-size: 0.8rem;
+  transition: top 0.2s;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDITORIAL PHYSICAL STICKERS & BADGES
+═══════════════════════════════════════════════════════════════ */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sticker);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background-color 0.2s, color 0.2s;
+  will-change: transform;
+}
+
+.sticker:hover {
+  transform: rotate(calc(var(--sticker-rotate, 0deg) + 2deg)) scale(1.03);
+  border-color: var(--accent);
+}
+
+/* Restrained accent sticker */
+.sticker--accent {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+.sticker--accent:hover {
+  background-color: #e2ff6e;
+  border-color: #e2ff6e;
+}
+
+/* Dark surface sticker */
+.sticker--surface {
+  background-color: var(--bg-card);
+  color: var(--text);
+  border-color: var(--border);
+}
+.sticker--surface:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Subtle outline sticker */
+.sticker--outline {
+  background-color: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+.sticker--outline:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EDITORIAL CHAPTER TITLES
+═══════════════════════════════════════════════════════════════ */
+.chapter-title-pad {
+  padding: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  line-height: 0.85;
+}
+
+.chapter-title-char {
+  font-family: var(--font-display);
+  font-size: var(--fs-chapter);
+  color: var(--text);
+  display: inline-block;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.chapter-title-char--accent {
+  color: var(--accent);
+}
+
+.chapter-badge-line {
+  font-family: var(--font-meta);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chapter-badge-line::after {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--accent);
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MINIMAL EDITORIAL RUNNING MARQUEES
+═══════════════════════════════════════════════════════════════ */
+.marquee-divider {
+  position: relative;
+  padding: 0.5rem 0;
+  z-index: var(--z-marquee);
+  overflow-x: clip;
+}
+
+.marquee-strip {
+  width: 108%;
+  margin-left: -4%;
+  overflow: hidden;
+  background-color: var(--bg-card);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+  transform: rotate(var(--marquee-rotate, 1.5deg));
+  transform-origin: center;
+  transition: border-color 0.3s;
+}
+
+.marquee-strip--accent-hover:hover {
+  border-color: var(--border-accent);
+}
+
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  white-space: pre;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--fs-marquee);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: inherit;
+  animation: marquee-run 32s linear infinite;
+}
+
+.marquee-inner.reverse {
+  animation-direction: reverse;
+}
+
+.marquee-strip:hover .marquee-inner {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-run {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM CURSOR (RESTRAINED EDITORIAL)
+═══════════════════════════════════════════════════════════════ */
+.sp-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, opacity 0.2s ease-out;
+  will-change: transform, left, top;
+}
+
+.sp-cursor-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.8);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sp-cursor-badge {
+  display: none;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transform: rotate(-2deg);
+  animation: badgePop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sp-cursor.has-label .sp-cursor-dot {
+  display: none;
+}
+.sp-cursor.has-label .sp-cursor-badge {
+  display: block;
+}
+
+@keyframes badgePop {
+  0% { transform: rotate(-2deg) scale(0.7); opacity: 0; }
+  100% { transform: rotate(-2deg) scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes wipeDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SUBTLE NOISE OVERLAY
+═══════════════════════════════════════════════════════════════ */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-inner {
+    animation: none !important;
+  }
+}

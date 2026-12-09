@@ -1,0 +1,6 @@
+export async function POST(request:Request){
+const origin=request.headers.get("origin");if(origin&&new URL(request.url).origin!==origin)return new Response(null,{status:403});
+const input=await request.json().catch(()=>null);
+if(!input||typeof input.name!=="string"||!input.name.trim()||input.name.length>100||typeof input.email!=="string"||input.email.length>254||!/^\S+@\S+\.\S+$/.test(input.email)||typeof input.message!=="string"||!input.message.trim()||input.message.length>4000)return new Response(null,{status:400});
+const {RESEND_API_KEY,CONTACT_FROM,CONTACT_TO}=process.env;if(!RESEND_API_KEY||!CONTACT_FROM||!CONTACT_TO)return new Response(null,{status:503});
+try{const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:CONTACT_FROM,to:[CONTACT_TO],reply_to:input.email,subject:"Portfolio enquiry",text:input.name+"\n"+input.email+"\n\n"+input.message})});return new Response(null,{status:response.ok?204:502})}catch{return new Response(null,{status:502})}}

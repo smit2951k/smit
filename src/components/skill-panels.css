@@ -1,0 +1,30 @@
+.skill-section{background:var(--vb);color:var(--vf);padding:clamp(30px,5vw,80px) var(--pad)}
+.vesper .skill-section>h2{font-size:clamp(36px,5vw,70px);margin-bottom:24px}
+.skill-panels{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(16px,2vw,32px)}
+.skill-panel{background:var(--vs);border:1px solid color-mix(in srgb,var(--vf) 17%,transparent);border-radius:clamp(24px,3vw,48px);padding:clamp(20px,3vw,50px);box-shadow:inset 0 7px #ffffff08}
+.skill-panel:first-child{border-color:color-mix(in srgb,var(--va) 55%,var(--vs));background:var(--vs)}
+.skill-panel-header{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding-bottom:22px;border-bottom:1px solid #ffffff14}
+.skill-panel-header svg{width:48px;height:48px;padding:12px;border-radius:15px;border:1px solid color-mix(in srgb,var(--vf) 17%,transparent);background:var(--vb)}
+.skill-panel:first-child .skill-panel-header svg,.skill-panel:first-child .skill-panel-header div small{color:var(--vf)}
+.vesper .skill-panel h3{font-size:clamp(21px,2vw,34px);letter-spacing:-.035em}
+.skill-count,.skill-panel p{color:var(--vm)}
+.skill-panel>p{margin:24px 0;line-height:1.55}
+.skill-list{display:grid;gap:14px}
+.skill-panel:first-child .skill-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill-list li{padding:15px;background:var(--vb);border:1px solid color-mix(in srgb,var(--vf) 14%,transparent);border-radius:17px}
+.skill-list li>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.skill-list li small{margin-left:auto;color:var(--vm);border:1px solid color-mix(in srgb,var(--vf) 16%,transparent);border-radius:999px;padding:1px 7px}
+.skill-symbol{display:grid;place-items:center;min-width:33px;height:32px;padding:0 4px;background:color-mix(in srgb,var(--va) 20%,var(--vb));color:var(--vf);border-radius:8px;font:600 11px monospace}
+.skill-list li p{margin-top:9px;font-size:14px;line-height:1.55}
+@media(max-width:950px){.skill-panel:first-child .skill-list{grid-template-columns:1fr}.skill-count{grid-column:2}}
+@media(max-width:640px){.skill-panels{grid-template-columns:1fr}}
+@media(max-width:500px){.skill-panel:first-child .skill-list{grid-template-columns:1fr}.skill-panel-header{grid-template-columns:40px 1fr}.skill-panel-header svg{width:40px;height:40px}.skill-count{grid-column:2}}
+
+
+.skill-symbol-0 { color:#007a94; background:#c6effa; }
+.skill-symbol-1 { color:#f4f4f6; background:#272932; }
+.skill-symbol-2 { color:#775d00; background:#f7ecc1; }
+.skill-symbol-3 { color:#00648f; background:#c8ebfb; }
+.skill-symbol-4 { color:#a83915; background:#f9ddcf; }
+.skill-symbol-5 { color:#1465aa; background:#d6e9fb; }
+.skill-panel:nth-child(2) .skill-symbol-2 { color:#276137; background:#d6efdc; }

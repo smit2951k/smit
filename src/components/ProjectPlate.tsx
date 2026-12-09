@@ -1,0 +1,6 @@
+import {Character} from "./Art";
+export function ProjectPlate({index}:{index:number}) {
+ if(index<2)return <div className="plate security-plate" aria-hidden="true"><div className="scan-orbit"/><Character i={index}/><small>{index?"EMAIL / ANALYSIS":"LOCAL / ANALYSIS"}</small></div>;
+ if(index<4)return <div className="plate board-plate" aria-hidden="true"><div className="board"><i/><b>ESP32</b><small>{index===2?"MQTT":"FLASH"}</small><i/></div></div>;
+ return <div className={"plate web-plate web-"+index} aria-hidden="true"><div className="mini-site"><small>● ● ●</small><div><b>{index===4?"Sangam":"Probuild"}<em>{index===4?"Furniture":"Construction"}</em></b><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" strokeWidth="2">{index===4?<path d="M20 60V35q0-12 12-12h56q12 0 12 12v25M15 53q9 0 9 9v7h73V59q0-9 11-8v30H14V53Zm7 28v9m77-9v9"/>:<path d="M8 87h104M16 86V40l34-22v68M50 40l34-22v68M84 43l21 12v31M23 46l18-11m-18 23 18-11m-18 23 18-11m17-13 18-11m-18 23 18-11m-18 23 18-11"/>}</svg></div></div></div>
+}
