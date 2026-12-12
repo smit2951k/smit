@@ -44,6 +44,17 @@ export const projects = [
   {slug:"sangam-furniture",name:"Sangam Furniture",tag:"E-commerce",groups:["Web apps"],desc:"A responsive furniture storefront with product showcases and a clean shopping interface.",caps:["Product showcases","Responsive layout","Storefront design"],flow:["Furniture collection","Product showcase","Storefront"],stack:"React / Tailwind CSS / JavaScript",url:"https://sangam-furniture.vercel.app/"},
   {slug:"probuild",name:"Probuild",tag:"Business website",groups:["Web apps"],desc:"A construction and real estate website presenting services, completed projects and company information.",caps:["Services","Project portfolio","Company information"],flow:["Company profile","Services","Completed projects"],stack:"React / Tailwind CSS / Vercel",url:"https://probuild-beta.vercel.app/"},
   {
+    slug: "buzz-animate-web",
+    name: "Buzz Animate Web",
+    tag: "Interactive 3D",
+    groups: ["Web apps"],
+    desc: "An interactive 3D WebGL experience built around the Demon Bee.",
+    caps: [],
+    flow: [],
+    stack: "WebGL / Web animation",
+    url: "https://buzz-animate-web.vercel.app/",
+  },
+  {
     slug: "student-erp-system",
     name: "Student ERP System",
     tag: "Coming soon",
@@ -53,16 +64,7 @@ export const projects = [
     flow: [],
     stack: "Student ERP",
   },
-  {
-    slug: "buzz-animate-web",
-    name: "Buzz Animate Web",
-    tag: "Coming soon",
-    groups: ["Web apps"],
-    desc: "A web project focused on animation and interactive experiences.",
-    caps: [],
-    flow: [],
-    stack: "Web animation",
-  },
+
 ];
 export function destination(value: string, email = false) {
   return value.startsWith("[") ? undefined : email ? "mailto:" + value : value;
